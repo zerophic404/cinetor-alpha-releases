@@ -1,0 +1,14 @@
+name: legacy-keepalive
+on:
+  schedule:
+    - cron: "17 3 * * 1,4"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Keep old update links and their Supabase project awake
+        run: |
+          curl -fsS -m 30 https://cinetor.pages.dev/api/config > /dev/null
+          curl -fsS -m 30 https://cinetor.vercel.app/api/config > /dev/null
+          curl -fsS -m 30 https://antiblock-gateway.vercel.app/api/v1/config > /dev/null
